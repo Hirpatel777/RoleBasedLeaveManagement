@@ -1,0 +1,35 @@
+﻿@model List<LeaveRequest>
+
+@{
+    ViewData["Title"] = "Employee Dashboard";
+    Layout = "_Layout";
+}
+
+<h2>My Leave Requests</h2>
+<a asp-action="RequestLeave" class="btn btn-primary">Request New Leave</a>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Type</th>
+            <th>Reason</th>
+            <th>Status</th>
+            <th>Request Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var request in Model)
+        {
+            <tr>
+                <td>@request.StartDate.ToShortDateString()</td>
+                <td>@request.EndDate.ToShortDateString()</td>
+                <td>@request.LeaveType</td>
+                <td>@request.Reason</td>
+                <td>@request.Status</td>
+                <td>@request.RequestDate.ToShortDateString()</td>
+            </tr>
+        }
+    </tbody>
+</table>

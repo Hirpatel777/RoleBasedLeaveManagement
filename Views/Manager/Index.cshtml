@@ -1,0 +1,56 @@
+﻿@model List<LeaveRequest>
+
+@{
+    ViewData["Title"] = "Manager Dashboard";
+    Layout = "_Layout";
+}
+
+<h2>Team Leave Requests</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+           @*  <th>Employee</th> *@
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Type</th>
+            <th>Reason</th>
+            <th>Status</th>
+            <th>Request Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var request in Model)
+        {
+            <tr>
+               @*  <td>@request.User.FirstName @request.User.LastName</td> *@
+                <td>@request.StartDate.ToShortDateString()</td>
+                <td>@request.EndDate.ToShortDateString()</td>
+                <td>@request.LeaveType</td>
+                <td>@request.Reason</td>
+                <td>@request.Status</td>
+                <td>@request.RequestDate.ToShortDateString()</td>
+                <td>
+                    @if (request.Status == LeaveStatus.Pending)
+                    {
+                        <form asp-action="ApproveRequest" method="post" style="display:inline;">
+                            <input type="hidden" name="id" value="@request.Id" />
+                            <input type="text" name="comments" placeholder="Comments (optional)" />
+                            <button type="submit" class="btn btn-success">Approve</button>
+                        </form>
+                        <form asp-action="RejectRequest" method="post" style="display:inline;">
+                            <input type="hidden" name="id" value="@request.Id" />
+                            <input type="text" name="comments" placeholder="Comments (optional)" />
+                            <button type="submit" class="btn btn-danger">Reject</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <span>Processed</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,87 @@
+﻿@model AnalyticsViewModel
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    Layout = "_Layout";
+}
+
+<h2>System Analytics</h2>
+
+<div class="row">
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Total Employees</h5>
+                <p class="card-text">@Model.TotalEmployees</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Total Requests</h5>
+                <p class="card-text">@Model.TotalLeaveRequests</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Pending</h5>
+                <p class="card-text">@Model.PendingRequests</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Approved</h5>
+                <p class="card-text">@Model.ApprovedRequests</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h3>Leaves by Type</h3>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Leave Type</th>
+            <th>Count</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.LeavesByType)
+        {
+            <tr>
+                <td>@item.Key</td>
+                <td>@item.Value</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h3>Recent Requests</h3>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Employee</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Type</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var request in Model.RecentRequests)
+        {
+            <tr>
+                <td>@request.User.FirstName @request.User.LastName</td>
+                <td>@request.StartDate.ToShortDateString()</td>
+                <td>@request.EndDate.ToShortDateString()</td>
+                <td>@request.LeaveType</td>
+                <td>@request.Status</td>
+            </tr>
+        }
+    </tbody>
+</table>
